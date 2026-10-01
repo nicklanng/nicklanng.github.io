@@ -38,7 +38,6 @@ Architected and led the build of Nickel, Copper's new multi-tenant platform for 
 - Designed the AWS infrastructure (DynamoDB, EKS, Terraform, Flux GitOps) and the deployment patterns used across every service and environment.
 - Established the engineering standards: contract-first TDD with protobuf and integration specs, CI/CD with automatic service discovery, and observability dashboards and alerting in Grafana.
 - Built an AI-assisted development workflow, with codified rules, skills, and review loops that let parallel coding agents deliver production changes to the same standards as the team.
-- As the team became smaller and moved to AI-assisted development, led the platform's evolution into a modular Go monolith on PostgreSQL, keeping the domain boundaries while reducing operational overhead.
 
 **Wyndy.co**
 
