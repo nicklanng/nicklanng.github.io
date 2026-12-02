@@ -5,19 +5,21 @@ Basingstoke, Hampshire, UK
 
 ## PROFILE
 
-Staff engineer and technical leader with almost 20 years of experience, most recently architecting and leading the build of Nickel, Copper's multi-tenant platform for launching new products on shared foundations. I design cloud-native systems on AWS end to end, from Go services, event streams, and data modelling to Kubernetes, GitOps, CI/CD, and observability. I care most about architecture and developer experience: clear domain boundaries, reusable platform services such as identity, billing, and automation, and workflows (including AI-assisted development) that let small teams ship quickly and safely.
+Staff engineer and technical leader with almost 20 years of experience building platforms that make engineering teams faster. Most recently I architected and led the build of Nickel, Copper's multi-tenant platform for launching new products on shared foundations, and the engineering environment around it: contract-first development, local tooling for working against distributed systems, and an AI-assisted workflow in which coding agents ship production changes to the same standards as engineers. I design cloud-native systems on AWS end to end, from Go services, event streams, and data modelling to Kubernetes, GitOps, CI/CD, and observability. I care most about the foundations that let small teams, and the agents working alongside them, ship quickly and safely: clear domain boundaries, explicit contracts, reusable platform services, and automated verification.
 
 ## SKILLS
 
 **Languages:** Go, TypeScript, JavaScript, Node.js, React, SQL
 
-**Cloud & Infrastructure:** Amazon Web Services (AWS: EKS, S3, CloudFront, KMS, SES), Kubernetes, Helm, Kustomize, Terraform, Flux, ArgoCD, Docker, GitHub Actions, gRPC, Protocol Buffers, Apache Kafka, Keycloak, Microservices
+**Cloud & Infrastructure:** Amazon Web Services (AWS: EKS, S3, CloudFront, KMS, SES), Kubernetes, Helm, Kustomize, Terraform, Flux, ArgoCD, Linkerd, Docker, GitHub Actions, gRPC, Protocol Buffers, Apache Kafka, Keycloak, Microservices
 
 **Observability:** OpenTelemetry, Grafana, Prometheus, Loki, Tempo
 
 **Data:** DynamoDB, PostgreSQL, OpenSearch
 
-**Practices:** Software Architecture, Team Leadership, Test-Driven Development (TDD), Behaviour-Driven Development (BDD), End-to-End Testing (Playwright), Continuous Integration and Delivery (CI/CD), Agile, AI-Assisted Development
+**AI & Developer Experience:** AI-Assisted Development, Claude Code Skills and CLAUDE.md, Parallel Agent Orchestration (herdr), AI Code Review (CodeRabbit), Model Context Protocol (MCP), Platform Engineering, Monorepo CI/CD, Local Development Tooling, Contract-First Development
+
+**Practices:** Software Architecture, Team Leadership, Test-Driven Development (TDD), Behaviour-Driven Development (BDD), End-to-End Testing (Playwright), Continuous Integration and Delivery (CI/CD), Agile
 
 ---
 
@@ -29,34 +31,42 @@ Staff Engineer
 
 Technical lead and senior individual contributor responsible for designing and delivering cloud-native platform capabilities, modernising legacy systems, and improving developer experience across the organisation.
 
-**Nickel — Platform and Architecture Lead**
+**Nickel — Platform, Developer Experience, and AI Enablement Lead**
 
-Architected and led the build of Nickel, Copper's new multi-tenant platform for launching vertical products quickly on shared foundations.
-- Designed the platform architecture: Go HTTP edge services, a gRPC domain backbone, Kafka event streams, and single-table DynamoDB, with strict ownership boundaries between domains.
+Architected and led the build of Nickel, Copper's multi-tenant platform for launching vertical products on shared foundations, and the engineering environment that let a small team and its AI coding agents ship quickly without lowering the bar.
+
+*Platform architecture*
+- Designed the architecture and AWS infrastructure: Go HTTP edge services, a gRPC domain backbone, Kafka event streams, and single-table DynamoDB on EKS, provisioned with Terraform, with strict ownership boundaries between domains.
 - Led the design and implementation of reusable platform services: identity and SSO (Keycloak), organisations and membership, billing and entitlements, records and search (OpenSearch), calendar, CMS, integrations with an encrypted credential vault, and a workflow automation engine with its own work-queue runners.
 - Delivered products on top of the platform, including Rally, an agency hub with events, registration, payments, and QR check-in for network-marketing organisations.
-- Designed the AWS infrastructure (DynamoDB, EKS, Terraform, Flux GitOps) and the deployment patterns used across every service and environment.
-- Established the engineering standards: contract-first TDD with protobuf and integration specs, CI/CD with automatic service discovery, and observability dashboards and alerting in Grafana.
-- Built an AI-assisted development workflow, with codified rules, skills, and review loops that let parallel coding agents deliver production changes to the same standards as the team.
+
+*Developer experience*
+- Built shareable local stacks: each engineer's environment was exposed through sish, a self-hosted SSH tunnel, on a subdomain matching their GitHub username, so remote product owners could review working changes before code was pushed.
+- Built the monorepo CI/CD for speed, with change detection so only affected services were built, heavy caching, parallel matrices, and automatic service discovery, feeding a fully automatable Flux and Helm GitOps deployment system with production kept as a deliberate manual step.
+- Prototyped per-PR canaries using Linkerd header-based routing: a tagged request passed through the standard services until it reached the one under test, then switched to that PR's version.
+- Set up logs, metrics, and traces in Grafana with dashboards and alerting, and connected them to Claude over MCP and to Grafana Assistant, so engineers could investigate live incidents with AI that could see production telemetry.
+
+*AI-enabled engineering*
+- Built Claude Code skills for the ticket lifecycle: stakeholders dumped ideas into a Jira ticket's comments, a refinement skill turned them into a structured ticket with instructions for the implementing agent, and an implementation skill fetched it over the Jira MCP, built it test-first, and moved it across the board.
+- Documented each domain's responsibilities and the rules of a distributed n-tier design (data flows downwards; backend services never call each other), along with the DynamoDB data layout, as both team documentation and CLAUDE.md and skill guidance, so engineers and agents wrote code that fit the system.
+- Ran coding agents in parallel with herdr using supervisor/worker skills: tickets approved with a Jira label were worked through overnight in batches of four, getting through a bug hunt of around 30 tickets with the team reviewing results each morning.
+- Set up CodeRabbit with custom instructions targeting known footguns in our architecture, plus a skill that opened the PR, fixed the code in response to CodeRabbit's comments, and replied to each thread, so the review loop could run fully AI-driven when we chose.
+- Kept services simple, with clear boundaries and single-purpose actions, so exposing the platform to AI agents was as easy as putting an MCP server where the API server would be.
+
+**Wider Technical Leadership**
+
+- Led the move from Ruby to Go for new microservices, extending the existing Rails monolith with independently deployable services, and presented the architectures and technologies that shaped the transition.
+- Consolidated scattered observability tooling onto the Grafana stack.
+- Introduced Argo CD for application deployment, and later made the case for moving to Flux for a purer, lighter GitOps model.
+- Evaluated security, compliance, and architectural considerations for emerging fintech products integrating with providers such as Plaid and Stripe.
+- Mentored engineers and provided architectural guidance across teams, shaping engineering processes and long-term technical strategy.
 
 **Wyndy.co**
 
 Designed and delivered the backend for a new high-performance CRM focused on speed, simplicity, and scalability.
-- Built a suite of Go microservices communicating over gRPC.
-- Designed data storage on Amazon DynamoDB and Amazon S3, with Apache Kafka for asynchronous communication, background jobs, and data synchronisation.
-- Developed a custom job execution system on top of Kubernetes Jobs.
-- Deployed to Amazon EKS with infrastructure managed using eksctl, Helm, and Karpenter.
+- Built Go microservices over gRPC, with DynamoDB and S3 for storage and Kafka for asynchronous messaging, background jobs, and data synchronisation.
+- Developed a custom job execution system on Kubernetes Jobs, deployed to EKS with eksctl, Helm, and Karpenter.
 - Added end-to-end observability with logs, metrics, and distributed tracing in Grafana Cloud.
-
-**Forms**
-
-Built an embeddable form builder in Next.js that created and updated Copper CRM records directly from customers' website form submissions.
-
-**Wider Technical Leadership**
-
-- Drove adoption of Go microservices for new product development, extending the existing Rails monolith with independently deployable services.
-- Evaluated security, compliance, and architectural considerations for emerging fintech products integrating with providers such as Plaid and Stripe.
-- Mentored engineers and provided architectural guidance across teams, shaping engineering processes and long-term technical strategy.
 
 ---
 
