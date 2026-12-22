@@ -25,7 +25,7 @@ Staff engineer and technical leader with almost 20 years of experience building 
 
 ## EXPERIENCE
 
-### Copper, Remote // Feb 2021 – Present
+### Copper, Remote // Feb 2021 – Nov 2026
 
 Staff Engineer
 
